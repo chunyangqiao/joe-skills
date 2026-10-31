@@ -9,7 +9,8 @@
     "为什么灰字放在蓝色 banner 上这么难看？",
     "Review this landing page for visual hierarchy and spacing.",
     "This form looks off — audit it against design rules before changing anything.",
-    "Establish a type scale, spacing scale, and color ramps for this app."
+    "Establish a type scale, spacing scale, and color ramps for this app.",
+    "给这个产品写一份 DESIGN.md，让后面的界面都跟着同一套视觉规则。"
   ],
   "should_not_trigger": [
     "给这个 API 加一个分页参数。",

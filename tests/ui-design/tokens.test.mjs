@@ -296,9 +296,23 @@ test('artifacts connect semantic variables, Tailwind v4 namespaces and escaped p
     artifacts['preview.html'],
     /\.row>span\{[^}]*min-width:0[^}]*max-width:100%[^}]*overflow-wrap:anywhere/,
   );
-  assert.match(artifacts['DESIGN.md'], /personality decisions/);
+  assert.match(artifacts['DESIGN.md'], /^---\nversion: alpha\n/u);
+  assert.match(artifacts['DESIGN.md'], /is not yet decided/);
   assert.match(artifacts['DESIGN.md'], /#eab308/);
-  assert.match(artifacts['DESIGN.md'], /unsupported/);
+  assert.doesNotMatch(artifacts['DESIGN.md'], /generated starter|unsupported/);
+  assert.deepEqual(
+    [...artifacts['DESIGN.md'].matchAll(/^## (.+)$/gm)].map((match) => match[1]),
+    [
+      'Overview',
+      'Colors',
+      'Typography',
+      'Layout',
+      'Elevation & Depth',
+      'Shapes',
+      'Components',
+      "Do's and Don'ts",
+    ],
+  );
 });
 
 test('dry-run creates no directory, normal emit is idempotent, conflicts preflight the whole batch', async (t) => {
