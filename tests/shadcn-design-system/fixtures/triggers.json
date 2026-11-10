@@ -1,6 +1,6 @@
 {
-  "skill_name": "ui-design",
-  "notes": "Invocation eval only. Fresh session per prompt. Success = the agent reads skills/ui-design/SKILL.md (or equivalent installed skill). Do not mix this score with audit must/forbidden.",
+  "skill_name": "shadcn-design-system",
+  "notes": "Invocation eval only. Fresh session per prompt. Success = the agent reads skills/shadcn-design-system/SKILL.md (or equivalent installed skill). Do not mix this score with audit must/forbidden.",
   "should_trigger": [
     "帮我看看这个设置页，总觉得哪里不对但说不上来。",
     "对这个页面做一次设计评审。",

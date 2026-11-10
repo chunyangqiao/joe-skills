@@ -25,17 +25,17 @@ test('generated v4 theme compiles', async (t) => {
 });
 
 test('all shipped skill document links resolve and package contains required files', async () => {
-  const root = path.join(REPO_ROOT, 'skills/ui-design');
+  const root = path.join(REPO_ROOT, 'skills/shadcn-design-system');
   for (const file of ['SKILL.md', 'README.md', 'README.zh-CN.md', 'agents/openai.yaml'])
     await readFile(path.join(root, file));
   const instructions = await readFile(path.join(root, 'SKILL.md'), 'utf8');
   const frontmatter = parseYaml(/^---\n([\s\S]*?)\n---/.exec(instructions)[1]);
-  assert.equal(frontmatter.name, 'ui-design');
+  assert.equal(frontmatter.name, 'shadcn-design-system');
   assert.ok(typeof frontmatter.description === 'string' && frontmatter.description.length <= 1024);
   assert.doesNotMatch(frontmatter.description, /[<>]|\[TODO:/);
   assert.deepEqual(Object.keys(frontmatter).sort(), ['description', 'name']);
   const metadata = parseYaml(await readFile(path.join(root, 'agents/openai.yaml'), 'utf8'));
-  assert.ok(metadata.interface.default_prompt.includes('$ui-design'));
+  assert.ok(metadata.interface.default_prompt.includes('$shadcn-design-system'));
   assert.ok(
     metadata.interface.short_description.length >= 25 &&
       metadata.interface.short_description.length <= 64,

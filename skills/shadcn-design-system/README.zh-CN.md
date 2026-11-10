@@ -1,4 +1,4 @@
-# UI Design
+# Shadcn Design System
 
 按 DESIGN.md 规范读写设计系统文档，并按设计原则，在用户指定的 Tailwind CSS v4 入口里设计 Design Token，调整该项目基础组件目录中的 shadcn 组件。
 

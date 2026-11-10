@@ -96,7 +96,9 @@ async function main() {
     },
   });
   if (values.help) {
-    console.log('node tests/ui-design/harness/evaluate.mjs --self-check | --reports DIRECTORY');
+    console.log(
+      'node tests/shadcn-design-system/harness/evaluate.mjs --self-check | --reports DIRECTORY',
+    );
     return;
   }
   if (values['self-check']) {

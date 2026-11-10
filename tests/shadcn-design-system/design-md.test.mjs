@@ -10,9 +10,9 @@ import {
   projectColorModes,
   resolveToken,
   runCli,
-} from '../../skills/ui-design/scripts/design-system.mjs';
-import { renderDesignDocument } from '../../skills/ui-design/scripts/lib/design-md.mjs';
-import { COLOR_ROLES } from '../../skills/ui-design/scripts/lib/tokens.mjs';
+} from '../../skills/shadcn-design-system/scripts/design-system.mjs';
+import { renderDesignDocument } from '../../skills/shadcn-design-system/scripts/lib/design-md.mjs';
+import { COLOR_ROLES } from '../../skills/shadcn-design-system/scripts/lib/tokens.mjs';
 
 const tokens = () => createTokens({ brand: '#0f766e', name: 'Lumen' });
 
@@ -487,7 +487,7 @@ Calm.
 });
 
 test('validate accepts a generated DESIGN.md', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ui-design-md-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'shadcn-design-system-md-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const out = path.join(root, 'system');
   let init = '';

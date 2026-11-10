@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
-import { emitCss } from '../../../skills/ui-design/scripts/lib/emit.mjs';
+import { emitCss } from '../../../skills/shadcn-design-system/scripts/lib/emit.mjs';
 
 const run = promisify(execFile);
 export const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const SKILL_ROOT = path.join(REPO_ROOT, 'skills/ui-design');
+const SKILL_ROOT = path.join(REPO_ROOT, 'skills/shadcn-design-system');
 const AUDIT_ROOT = fileURLToPath(new URL('../fixtures/audits', import.meta.url));
 
 async function linkNodeModules(root) {
@@ -25,7 +25,9 @@ async function linkNodeModules(root) {
 }
 
 export async function buildPreview({ out, brand = '#0f766e' } = {}) {
-  const root = out ? path.resolve(out) : await mkdtemp(path.join(tmpdir(), 'ui-design-preview-'));
+  const root = out
+    ? path.resolve(out)
+    : await mkdtemp(path.join(tmpdir(), 'shadcn-design-system-preview-'));
   await mkdir(root, { recursive: true });
   await run(process.execPath, [
     path.join(SKILL_ROOT, 'scripts/design-system.mjs'),
@@ -118,7 +120,7 @@ async function main() {
   });
   if (values.help) {
     console.log(
-      'node tests/ui-design/harness/preview.mjs [--out DIRECTORY] [--serve] [--port 4178]',
+      'node tests/shadcn-design-system/harness/preview.mjs [--out DIRECTORY] [--serve] [--port 4178]',
     );
     return;
   }

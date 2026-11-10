@@ -6,17 +6,17 @@ installed skill. Development dependencies stay at the repository root.
 - `pnpm test` runs repository tests, including Token/CLI, audit scorer, and real
   Tailwind v4 compilation checks.
 - `pnpm format:check` checks the maintained JavaScript, TSX, JSON and YAML.
-- `node --test tests/ui-design/integration.test.mjs` runs the focused compilation
-  and package checks. `node --test tests/ui-design` runs every ui-design test.
-- `node tests/ui-design/harness/preview.mjs --serve` serves the generated token
+- `node --test tests/shadcn-design-system/integration.test.mjs` runs the focused compilation
+  and package checks. `node --test tests/shadcn-design-system` runs every shadcn-design-system test.
+- `node tests/shadcn-design-system/harness/preview.mjs --serve` serves the generated token
   preview, the scoped alias check, and the eight audit fixtures on loopback.
   Inspect an audit fixture at 375px and 1280px when that case is in scope.
-- `node tests/ui-design/harness/evaluate.mjs --self-check` checks the eight
+- `node tests/shadcn-design-system/harness/evaluate.mjs --self-check` checks the eight
   preserved audit fixtures only.
-- `node tests/ui-design/harness/evaluate.mjs --reports /absolute/report-directory`
+- `node tests/shadcn-design-system/harness/evaluate.mjs --reports /absolute/report-directory`
   checks reports from a real independent agent run; missing reports fail.
 
-Fixtures live under `tests/ui-design/fixtures/`: eight source HTML/gold
+Fixtures live under `tests/shadcn-design-system/fixtures/`: eight source HTML/gold
 diagnostic cases, invocation prompts, and two generation tasks (in-place tokens
 and component adjustment). Give an evaluating agent the skill, task and raw input; keep
 expected labels hidden. Use a fresh context and a temporary output workspace.

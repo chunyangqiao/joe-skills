@@ -16,14 +16,14 @@ import {
   runCli,
   validateTokens,
   writeArtifacts,
-} from '../../skills/ui-design/scripts/design-system.mjs';
+} from '../../skills/shadcn-design-system/scripts/design-system.mjs';
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SCRIPT = path.join(SKILL_ROOT, 'scripts/design-system.mjs');
 const defaults = () => createTokens({ brand: '#0f766e', name: 'Lumen' });
 
 async function temporary(t) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ui-design-test-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'shadcn-design-system-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   return root;
 }
@@ -370,9 +370,13 @@ test('failed output batches roll back newly created files while preserving pre-e
 test('installed runtime works from another cwd using only the copied skill scripts', async (t) => {
   const root = await temporary(t);
   const installed = path.join(root, 'installed-skill');
-  await fs.cp(path.join(REPO_ROOT, 'skills/ui-design/scripts'), path.join(installed, 'scripts'), {
-    recursive: true,
-  });
+  await fs.cp(
+    path.join(REPO_ROOT, 'skills/shadcn-design-system/scripts'),
+    path.join(installed, 'scripts'),
+    {
+      recursive: true,
+    },
+  );
   assert.deepEqual(await fs.readdir(installed), ['scripts']);
   const script = path.join(installed, 'scripts/design-system.mjs');
   const out = path.join(root, 'output with spaces');
