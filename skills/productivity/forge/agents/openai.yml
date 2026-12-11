@@ -1,0 +1,7 @@
+interface:
+  display_name: 'Forge'
+  short_description: 'Forge a new application'
+  default_prompt: 'Use $forge to forge a new application.'
+
+policy:
+  allow_implicit_invocation: true
