@@ -1,0 +1,7 @@
+interface:
+  display_name: 'House Style'
+  short_description: '输出产品文档、回复用户、或者检查和修改用户指定的文档时遵循的特定风格和格式'
+  default_prompt: 'Use $house_style to output product documentation, reply to users, or check and modify user-specified documents following specific styles and formats.'
+
+policy:
+  allow_implicit_invocation: true
